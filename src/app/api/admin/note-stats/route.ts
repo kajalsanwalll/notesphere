@@ -8,11 +8,11 @@ connect();
 
 export async function GET(request: NextRequest) {
   try {
-    //  Get logged-in user
+    // Get logged-in user
     const userId = await getDataFromToken(request);
     const user = await User.findById(userId);
 
-    //  Only admin allowed
+    // Only admin allowed
     if (!user || !user.isAdmin) {
       return NextResponse.json(
         { error: "Unauthorized" },
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 📊 Count notes
+    // Count notes
     const pending = await Note.countDocuments({
       isPublic: true,
       isApproved: false,
